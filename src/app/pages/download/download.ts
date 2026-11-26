@@ -94,7 +94,7 @@ import { DownloadService } from '../../services/download.service';
                   <span class="hidden sm:inline" aria-hidden="true">•</span>
                   <span>SHA-256 Verified</span>
                   <span class="hidden sm:inline" aria-hidden="true">•</span>
-                  <span>100% Free &amp; Open Source (GPL-3.0)</span>
+                  <span>MIT Community Core • Pro &amp; Enterprise Ready</span>
                 </div>
               </div>
             </div>

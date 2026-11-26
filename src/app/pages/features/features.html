@@ -26,9 +26,7 @@
       </h1>
 
       <p class="section-lead animate-fade-up mx-auto mt-4 max-w-2xl">
-        Discover how OnSteroid eliminates rigid testing constraints with custom pre-dispatch
-        encryption scripting, isolated sandbox functions, drag-and-drop imports, and the VS Code
-        Monaco editor.
+        Discover top-level <code class="rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-xs text-brand-700">st.*</code> JavaScript &amp; Python scripting, pre-flight field encryption locks, 9+ collection imports, horizontal nested folder trees, Trigger chaining with loop protection, and Enterprise BRD Studio.
       </p>
 
       <!-- Quick Section Jump Pills -->
@@ -42,7 +40,7 @@
           class="inline-flex items-center gap-1.5 rounded-full border border-zinc-950/10 bg-white px-3.5 py-2 text-zinc-700 shadow-2xs transition-colors hover:border-brand-500/40 hover:text-zinc-950"
         >
           <app-icon name="lock" class="size-3.5 text-brand-600" />
-          <span>Encryption Scripting</span>
+          <span>Encryption &amp; Cipher Locks</span>
         </a>
         <a
           routerLink="/features"
@@ -50,7 +48,7 @@
           class="inline-flex items-center gap-1.5 rounded-full border border-zinc-950/10 bg-white px-3.5 py-2 text-zinc-700 shadow-2xs transition-colors hover:border-brand-500/40 hover:text-zinc-950"
         >
           <app-icon name="zap" class="size-3.5 text-sky-600" />
-          <span>Sandboxed Functions</span>
+          <span>st.* JS &amp; Python SDK</span>
         </a>
         <a
           routerLink="/features"
@@ -58,7 +56,7 @@
           class="inline-flex items-center gap-1.5 rounded-full border border-zinc-950/10 bg-white px-3.5 py-2 text-zinc-700 shadow-2xs transition-colors hover:border-brand-500/40 hover:text-zinc-950"
         >
           <app-icon name="upload" class="size-3.5 text-purple-600" />
-          <span>Drag &amp; Drop Import</span>
+          <span>9+ Format Imports</span>
         </a>
         <a
           routerLink="/features"
@@ -82,7 +80,7 @@
           class="inline-flex items-center gap-1.5 rounded-full border border-zinc-950/10 bg-white px-3.5 py-2 text-zinc-700 shadow-2xs transition-colors hover:border-brand-500/40 hover:text-zinc-950"
         >
           <app-icon name="folder" class="size-3.5 text-blue-600" />
-          <span>Folders &amp; Auto-Save</span>
+          <span>100+ Nested Folders</span>
         </a>
         <a
           routerLink="/features"
@@ -99,6 +97,14 @@
         >
           <app-icon name="share" class="size-3.5 text-indigo-600" />
           <span>Cross-Capsule Portability</span>
+        </a>
+        <a
+          routerLink="/features"
+          fragment="enterprise-suite"
+          class="inline-flex items-center gap-1.5 rounded-full border border-amber-300/80 bg-amber-50 px-3.5 py-2 text-amber-800 shadow-2xs transition-colors hover:border-amber-400"
+        >
+          <app-icon name="shield-check" class="size-3.5 text-amber-600" />
+          <span>Pro &amp; Enterprise Suite</span>
         </a>
       </nav>
     </div>
@@ -180,16 +186,14 @@
               Auto-encrypt • Run / Reset / Delete
             </span>
           </div>
-          <pre class="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-zinc-200 sm:p-5 sm:text-[13px]"><span class="tok-kw">async function</span> <span class="tok-fn">encryptScript</span>(headers, body, params, encryptedHeaders, encryptedBodyPaths) &#123;
-  <span class="tok-com">//only code written within this code block will be executed</span>
-  <span class="tok-kw">for</span> (<span class="tok-kw">const</span> path <span class="tok-kw">of</span> encryptedBodyPaths) &#123;
-    body[path] = <span class="tok-str">'enc_aes256_'</span> + <span class="tok-fn">btoa</span>(String(body[path]));
-  &#125;
-  <span class="tok-kw">for</span> (<span class="tok-kw">const</span> key <span class="tok-kw">of</span> encryptedHeaders) &#123;
-    headers[key] = <span class="tok-str">'enc_hdr_'</span> + <span class="tok-fn">btoa</span>(String(headers[key]));
-  &#125;
-  headers[<span class="tok-str">'X-Signature'</span>] = <span class="tok-fn">customHmac</span>(JSON.<span class="tok-fn">stringify</span>(body), params.secretKey);
-&#125;</pre>
+          <pre class="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-zinc-200 sm:p-5 sm:text-[13px]"><span class="tok-com">// Top-level Pre-Dispatch Encryption (st.* SDK — zero boilerplate)</span>
+<span class="tok-kw">for</span> (<span class="tok-kw">const</span> path <span class="tok-kw">of</span> st.request.encryptedBodyPaths) &#123;
+  st.request.body[path] = <span class="tok-str">'enc_aes256_'</span> + <span class="tok-fn">btoa</span>(String(st.request.body[path]));
+&#125;
+<span class="tok-kw">for</span> (<span class="tok-kw">const</span> key <span class="tok-kw">of</span> st.request.encryptedHeaders) &#123;
+  st.request.headers[key] = <span class="tok-str">'enc_hdr_'</span> + <span class="tok-fn">btoa</span>(String(st.request.headers[key]));
+&#125;
+st.request.headers[<span class="tok-str">'X-Signature'</span>] = <span class="tok-fn">customHmac</span>(JSON.<span class="tok-fn">stringify</span>(st.request.body), st.env.<span class="tok-fn">get</span>(<span class="tok-str">'SECRET_KEY'</span>));</pre>
         </div>
       </div>
     </div>
@@ -218,37 +222,30 @@
               Isolated Iframe Sandbox
             </span>
           </div>
-          <pre class="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-zinc-200 sm:p-5 sm:text-[13px]"><span class="tok-com">// Enclosed Test Function:</span>
-<span class="tok-kw">async function</span> <span class="tok-fn">testScript</span>(responseStatus, responseTime, responseBody, responseHeaders) &#123;
-  <span class="tok-fn">test</span>(<span class="tok-str">"User authentication succeeded"</span>, () =&gt; responseStatus === <span class="tok-num">200</span>);
-  <span class="tok-fn">test</span>(<span class="tok-str">"Response time under 800ms"</span>, () =&gt; responseTime &lt; <span class="tok-num">800</span>);
-
-  <span class="tok-kw">let</span> passed = responseStatus === <span class="tok-num">200</span> &amp;&amp; responseTime &lt; <span class="tok-num">800</span>;
-  <span class="tok-kw">return</span> passed;
-&#125;</pre>
+          <pre class="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-zinc-200 sm:p-5 sm:text-[13px]"><span class="tok-com">// Column-0 JavaScript or Python (st.* SDK):</span>
+st.<span class="tok-fn">test</span>(<span class="tok-str">"User authentication succeeded"</span>, () =&gt; st.response.status === <span class="tok-num">200</span>);
+st.<span class="tok-fn">test</span>(<span class="tok-str">"Response time under 800ms"</span>, () =&gt; st.response.time &lt; <span class="tok-num">800</span>);
+st.<span class="tok-fn">linkResponseToRequest</span>(<span class="tok-str">"body.token"</span>, <span class="tok-str">"Verify Order"</span>, <span class="tok-str">"header.Authorization"</span>);</pre>
         </div>
       </div>
 
       <div class="order-1 min-w-0 lg:order-2 lg:col-span-6">
         <div class="eyebrow">
           <app-icon name="zap" class="size-3.5" />
-          <span>Script Automation</span>
+          <span>Dual-Runtime JS &amp; Python SDK</span>
         </div>
         <h2
           id="feat-sandbox-title"
           class="mt-4 text-2xl font-semibold tracking-[-0.03em] text-zinc-950 sm:text-3xl"
         >
-          Dedicated Enclosed Script Functions
+          Zero-Boilerplate Top-Level st.* Scripting
         </h2>
         <p class="mt-3 text-sm leading-relaxed text-zinc-600 sm:text-base">
-          Every script in OnSteroid is written inside a clear, enclosed asynchronous parent function
-          with explicit arguments passed in for headers, body, query parameters, and response data.
+          Skip manual function wrappers completely. Write column-0 <strong>JavaScript</strong> or
+          <strong>Python</strong> scripts directly against the <code class="rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-xs font-semibold text-brand-700">st.*</code> runtime for pre-request setup, post-response chaining, and assertions.
         </p>
         <p class="mt-3 text-sm leading-relaxed text-zinc-600 sm:text-base">
-          All user scripts execute inside an isolated sandbox iframe via asynchronous
-          <code class="rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-xs font-semibold text-brand-700">postMessage</code>
-          boundaries, guaranteeing that untrusted collection scripts can never compromise application
-          state or leak local credentials.
+          All scripts execute inside an isolated sandbox with mutual trigger loop protection (<code class="rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-xs font-semibold text-amber-700">A→B→A</code>), keeping untrusted collections strictly isolated from credentials and host memory.
         </p>
 
         <ul class="mt-6 space-y-3 text-sm text-zinc-700">
@@ -257,10 +254,9 @@
               <app-icon name="check" class="size-3.5" [strokeWidth]="2.5" />
             </span>
             <span>
-              Explicit parameter signatures for
-              <code class="rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-xs font-semibold text-zinc-800">preScript</code>,
-              <code class="rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-xs font-semibold text-zinc-800">postScript</code>, and
-              <code class="rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-xs font-semibold text-zinc-800">testScript</code>
+              Unified top-level SDK for <code class="rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-xs font-semibold text-zinc-800">st.request</code>,
+              <code class="rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-xs font-semibold text-zinc-800">st.response</code>, and
+              <code class="rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-xs font-semibold text-zinc-800">st.env</code>
             </span>
           </li>
           <li class="flex items-start gap-2.5">
@@ -268,16 +264,14 @@
               <app-icon name="check" class="size-3.5" [strokeWidth]="2.5" />
             </span>
             <span>
-              Native boolean returns and integrated
-              <code class="rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-xs font-semibold text-zinc-800">test(name, fn)</code>
-              assertion runner
+              Live assertions via <code class="rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-xs font-semibold text-zinc-800">st.test()</code> plus programmatic chaining via <code class="rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-xs font-semibold text-zinc-800">st.linkResponseToRequest()</code>
             </span>
           </li>
           <li class="flex items-start gap-2.5">
             <span class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-emerald-500/15 text-emerald-700">
               <app-icon name="check" class="size-3.5" [strokeWidth]="2.5" />
             </span>
-            <span>Direct header and query parameter mutation before request flight</span>
+            <span>Supports both JavaScript (sandboxed V8) and Python (isolated runtime) seamlessly</span>
           </li>
         </ul>
       </div>
@@ -302,17 +296,16 @@
           id="feat-import-title"
           class="mt-4 text-2xl font-semibold tracking-[-0.03em] text-zinc-950 sm:text-3xl"
         >
-          Drag &amp; Drop Collection &amp; Swagger Import
+          9+ Specification Formats &amp; Drag-and-Drop Import
         </h2>
         <p class="mt-3 text-sm leading-relaxed text-zinc-600 sm:text-base">
-          Importing your API endpoints into OnSteroid takes seconds. Upload or drag and drop any
-          OnSteroid capsule export JSON file directly into the app window, and the entire tree of
-          capsules, requests, headers, variables, and scripts is parsed immediately.
+          Migrate entire API suites in seconds. Import Postman v2.0/v2.1 collections &amp; environments,
+          OpenAPI/Swagger (JSON &amp; YAML), Insomnia v4/v5, Redoc, Scalar, Stoplight, RapiDoc,
+          Thunder Client, Hoppscotch, Bruno, HAR, WSDL/SOAP (Wizdler), WADL, RAML, or raw cURL.
         </p>
         <p class="mt-3 text-sm leading-relaxed text-zinc-600 sm:text-base">
-          Working with OpenAPI or Swagger? Simply paste your Swagger documentation URL or raw spec
-          link. OnSteroid automatically discovers the endpoints, parses parameters, and generates a
-          ready-to-test capsule.
+          Large imports keep workspace request tabs closed by default while horizontal tree scrolling
+          handles 100+ deeply nested folders cleanly without clipping names or badges.
         </p>
 
         <ul class="mt-6 space-y-3 text-sm text-zinc-700">
@@ -320,19 +313,19 @@
             <span class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-emerald-500/15 text-emerald-700">
               <app-icon name="check" class="size-3.5" [strokeWidth]="2.5" />
             </span>
-            <span>Drag-and-drop support for OnSteroid JSON capsule exports and shared capsule links</span>
+            <span>Postman, OpenAPI/Swagger, Insomnia v4/v5, Redoc, Scalar, Stoplight, Bruno &amp; Hoppscotch</span>
           </li>
           <li class="flex items-start gap-2.5">
             <span class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-emerald-500/15 text-emerald-700">
               <app-icon name="check" class="size-3.5" [strokeWidth]="2.5" />
             </span>
-            <span>Paste any Swagger / OpenAPI URL to auto-generate request capsules</span>
+            <span>Drag-and-drop JSON/YAML files or paste any specification URL directly</span>
           </li>
           <li class="flex items-start gap-2.5">
             <span class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-emerald-500/15 text-emerald-700">
               <app-icon name="check" class="size-3.5" [strokeWidth]="2.5" />
             </span>
-            <span>Zero cloud uploads — files are parsed entirely in-memory on your machine</span>
+            <span>Tabs remain closed by default on import — open only the requests you need</span>
           </li>
         </ul>
       </div>
@@ -783,6 +776,69 @@
             <span>In-workspace capsule renaming &amp; enlarged dropdown selector</span>
           </li>
         </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- PRO & ENTERPRISE SUITE HIGHLIGHTS                                     -->
+  <!-- ===================================================================== -->
+  <section
+    id="enterprise-suite"
+    class="border-t border-zinc-950/[0.06] bg-zinc-50/70 py-14 sm:py-20"
+    aria-labelledby="feat-suite-title"
+  >
+    <div class="container-page">
+      <div class="mx-auto max-w-2xl text-center">
+        <span class="eyebrow">
+          <app-icon name="shield-check" class="size-3.5" />
+          <span>Pro &amp; Enterprise Suite</span>
+        </span>
+        <h2 id="feat-suite-title" class="section-title mt-3">
+          From Personal Power Tools to <span class="text-gradient-brand">Organization Governance</span>
+        </h2>
+        <p class="section-lead mt-2.5">
+          Unlock Pro ($9/mo Personal) for automation and environments, or onboard your entire team on Enterprise with domain OTP verification and compliance BRD generation.
+        </p>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <article class="card p-6">
+          <span class="icon-tile">
+            <app-icon name="terminal" class="size-4.5 text-brand-600" />
+          </span>
+          <h3 class="mt-4 text-base font-semibold text-zinc-950">Sandbox Terminal &amp; Multi-Env (Pro)</h3>
+          <p class="mt-2 text-sm leading-relaxed text-zinc-600">
+            Switch live environments, run sandboxed <code class="font-mono text-xs text-zinc-800">npm install</code> utilities, spin up the local Mock Server, and generate 8-language client snippets.
+          </p>
+        </article>
+
+        <article class="card p-6">
+          <span class="icon-tile">
+            <app-icon name="book" class="size-4.5 text-amber-600" />
+          </span>
+          <h3 class="mt-4 text-base font-semibold text-zinc-950">BRD Studio &amp; TestRail XML (Ent)</h3>
+          <p class="mt-2 text-sm leading-relaxed text-zinc-600">
+            Author custom capsule headings, derive a Consolidated Data Dictionary automatically, and export printable PDF/HTML BRDs or TestRail XML suites.
+          </p>
+        </article>
+
+        <article class="card p-6">
+          <span class="icon-tile">
+            <app-icon name="key" class="size-4.5 text-emerald-600" />
+          </span>
+          <h3 class="mt-4 text-base font-semibold text-zinc-950">Domain OTP, Vault &amp; RBAC (Ent)</h3>
+          <p class="mt-2 text-sm leading-relaxed text-zinc-600">
+            Sign-In Only onboarding verifies <code class="font-mono text-xs text-zinc-800">&#64;yourcompany.com</code> emails via OTP. Includes encrypted Secret Vault, mTLS certificates, RBAC locks &amp; Load Tester.
+          </p>
+        </article>
+      </div>
+
+      <div class="mt-8 text-center">
+        <a routerLink="/pricing" class="btn btn-primary">
+          <span>Compare Free, Pro ($9/mo) &amp; Enterprise</span>
+          <app-icon name="arrow-right" class="size-4" />
+        </a>
       </div>
     </div>
   </section>

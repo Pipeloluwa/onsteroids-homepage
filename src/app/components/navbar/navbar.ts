@@ -168,6 +168,7 @@ export class NavbarComponent {
   readonly links: readonly NavLink[] = [
     { label: 'Home', path: '/', exact: true },
     { label: 'Features', path: '/features', exact: false },
+    { label: 'Pricing', path: '/pricing', exact: false },
     { label: 'Desktop vs Web', path: '/desktop-vs-web', exact: false },
     { label: 'Docs', path: '/docs', exact: false },
     { label: 'FAQ', path: '/faq', exact: false }

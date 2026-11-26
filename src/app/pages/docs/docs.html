@@ -27,8 +27,7 @@
         </h1>
 
         <p class="section-lead animate-fade-up mt-3">
-          Get started quickly with capsules, sandboxed JavaScript lifecycle functions, custom
-          pre-dispatch encryption scripts, and drag-and-drop collection imports.
+          Get started quickly with capsules, top-level <code class="font-mono text-sm text-brand-700">st.*</code> JavaScript &amp; Python scripting, selective cipher locks, 9+ collection imports, and Free/Pro/Enterprise licensing.
         </p>
       </div>
     </div>
@@ -60,7 +59,7 @@
               class="flex items-center gap-2.5 rounded-xl px-3 py-2 text-zinc-700 transition-colors hover:bg-zinc-100 hover:text-zinc-950"
             >
               <span class="font-mono text-xs font-bold text-brand-700">02</span>
-              <span>Script Functions</span>
+              <span>st.* Scripting (JS &amp; Py)</span>
             </a>
             <a
               routerLink="/docs"
@@ -68,7 +67,7 @@
               class="flex items-center gap-2.5 rounded-xl px-3 py-2 text-zinc-700 transition-colors hover:bg-zinc-100 hover:text-zinc-950"
             >
               <span class="font-mono text-xs font-bold text-brand-700">03</span>
-              <span>Encryption Scripting</span>
+              <span>Field Locks &amp; Ciphers</span>
             </a>
             <a
               routerLink="/docs"
@@ -76,7 +75,15 @@
               class="flex items-center gap-2.5 rounded-xl px-3 py-2 text-zinc-700 transition-colors hover:bg-zinc-100 hover:text-zinc-950"
             >
               <span class="font-mono text-xs font-bold text-brand-700">04</span>
-              <span>Import &amp; Drag-Drop</span>
+              <span>9+ Format Imports</span>
+            </a>
+            <a
+              routerLink="/docs"
+              fragment="licensing"
+              class="flex items-center gap-2.5 rounded-xl px-3 py-2 text-zinc-700 transition-colors hover:bg-zinc-100 hover:text-zinc-950"
+            >
+              <span class="font-mono text-xs font-bold text-brand-700">05</span>
+              <span>Plans &amp; Domain OTP</span>
             </a>
           </nav>
 
@@ -140,108 +147,87 @@
           </div>
         </section>
 
-        <!-- Section 2: Sandboxed Script Functions -->
+        <!-- Section 2: Top-Level st.* Scripting (JS & Python) -->
         <section id="scripts" class="scroll-mt-28 border-t border-zinc-950/[0.06] pt-10 sm:pt-14" aria-labelledby="doc-sec-2">
           <div class="flex items-center gap-3">
             <span class="icon-tile shrink-0 font-mono text-xs font-bold text-sky-700">02</span>
             <h2 id="doc-sec-2" class="text-xl font-semibold tracking-tight text-zinc-950 sm:text-2xl">
-              Sandboxed Script Functions
+              Top-Level <code class="font-mono text-brand-700">st.*</code> Scripting (JavaScript &amp; Python)
             </h2>
           </div>
 
           <p class="mt-4 text-sm leading-relaxed text-zinc-600 sm:text-base">
-            All user scripts in OnSteroid execute safely inside an isolated iframe sandbox and are
-            structured within <strong class="font-semibold text-zinc-900">enclosed asynchronous parent functions</strong>
-            with explicit parameters injected by the runner:
+            All user scripts execute inside an isolated sandbox and start cleanly at <strong class="font-semibold text-zinc-900">column 0</strong> with zero wrapper functions. Switch seamlessly between <strong>JavaScript</strong> and <strong>Python</strong> per request using the unified <code class="font-mono text-xs text-brand-700">st.*</code> runtime:
           </p>
 
           <div class="mt-6 space-y-5">
-            <!-- preScript -->
+            <!-- Pre-Request JavaScript -->
             <div class="overflow-hidden rounded-2xl bg-zinc-950 text-zinc-200 ring-1 ring-white/10">
               <div class="flex flex-wrap items-center justify-between gap-1.5 border-b border-white/[0.08] bg-zinc-900/80 px-3.5 py-2.5 text-xs sm:px-4">
-                <span class="font-medium text-white">Pre-Request Hook • <code class="text-sky-300">preScript</code></span>
-                <span class="font-mono text-[11px] text-zinc-400">Runs before request dispatch</span>
+                <span class="font-medium text-white">Pre-Request &amp; Chaining • <code class="text-sky-300">JavaScript (st.*)</code></span>
+                <span class="font-mono text-[11px] text-zinc-400">Runs at column 0 before dispatch</span>
               </div>
-              <pre class="overflow-x-auto p-4 font-mono text-xs leading-relaxed sm:p-5 sm:text-[13px]"><span class="tok-com">// Pre-Request Hook (modify headers, body, or params directly):</span>
-<span class="tok-kw">async function</span> <span class="tok-fn">preScript</span>(headers, body, params) &#123;
-  headers[<span class="tok-str">"X-Request-Id"</span>] = crypto.<span class="tok-fn">randomUUID</span>();
-  headers[<span class="tok-str">"X-Client-Time"</span>] = <span class="tok-kw">new</span> Date().<span class="tok-fn">toISOString</span>();
-  params[<span class="tok-str">"debug"</span>] = <span class="tok-str">"true"</span>;
-&#125;</pre>
+              <pre class="overflow-x-auto p-4 font-mono text-xs leading-relaxed sm:p-5 sm:text-[13px]"><span class="tok-com">// Column-0 top-level JavaScript (no wrapper boilerplate needed):</span>
+st.request.<span class="tok-fn">setHeader</span>(<span class="tok-str">"X-Request-Id"</span>, crypto.<span class="tok-fn">randomUUID</span>());
+st.env.<span class="tok-fn">set</span>(<span class="tok-str">"clientTime"</span>, <span class="tok-kw">new</span> Date().<span class="tok-fn">toISOString</span>());
+st.<span class="tok-fn">linkRequestToRequest</span>(<span class="tok-str">"Get CSRF"</span>, <span class="tok-str">"body.csrf"</span>, <span class="tok-str">"header.X-CSRF-Token"</span>);</pre>
             </div>
 
-            <!-- postScript -->
+            <!-- Post-Response & Assertions -->
             <div class="overflow-hidden rounded-2xl bg-zinc-950 text-zinc-200 ring-1 ring-white/10">
               <div class="flex flex-wrap items-center justify-between gap-1.5 border-b border-white/[0.08] bg-zinc-900/80 px-3.5 py-2.5 text-xs sm:px-4">
-                <span class="font-medium text-white">Post-Response Hook • <code class="text-emerald-300">postScript</code></span>
-                <span class="font-mono text-[11px] text-zinc-400">Runs after response arrives</span>
+                <span class="font-medium text-white">Tests &amp; Trigger Linking • <code class="text-emerald-300">st.test() / st.linkResponseToRequest()</code></span>
+                <span class="font-mono text-[11px] text-zinc-400">Assertions &amp; downstream propagation</span>
               </div>
-              <pre class="overflow-x-auto p-4 font-mono text-xs leading-relaxed sm:p-5 sm:text-[13px]"><span class="tok-com">// Post-Response Hook (read response headers, status, and payload):</span>
-<span class="tok-kw">async function</span> <span class="tok-fn">postScript</span>(responseHeaders, responseBody, headers, body, params) &#123;
-  console.<span class="tok-fn">log</span>(<span class="tok-str">"Response received:"</span>, responseBody);
-&#125;</pre>
+              <pre class="overflow-x-auto p-4 font-mono text-xs leading-relaxed sm:p-5 sm:text-[13px]"><span class="tok-com">// Read response status, latency &amp; body cleanly via st.response:</span>
+st.<span class="tok-fn">test</span>(<span class="tok-str">"Status is 200 OK"</span>, () =&gt; st.response.status === <span class="tok-num">200</span>);
+st.<span class="tok-fn">test</span>(<span class="tok-str">"Latency under 1.5s"</span>, () =&gt; st.response.time &lt; <span class="tok-num">1500</span>);
+st.<span class="tok-fn">linkResponseToRequest</span>(<span class="tok-str">"body.access_token"</span>, <span class="tok-str">"Verify Ledger"</span>, <span class="tok-str">"header.Authorization"</span>);</pre>
             </div>
 
-            <!-- testScript -->
+            <!-- Python Equivalent -->
             <div class="overflow-hidden rounded-2xl bg-zinc-950 text-zinc-200 ring-1 ring-white/10">
               <div class="flex flex-wrap items-center justify-between gap-1.5 border-b border-white/[0.08] bg-zinc-900/80 px-3.5 py-2.5 text-xs sm:px-4">
-                <span class="font-medium text-white">Test Runner Hook • <code class="text-brand-300">testScript</code></span>
-                <span class="font-mono text-[11px] text-zinc-400">Assertions &amp; boolean pass/fail</span>
+                <span class="font-medium text-white">Python Runtime • <code class="text-amber-300">st.* Python Mode</code></span>
+                <span class="font-mono text-[11px] text-zinc-400">Identical st.* API surface in Python</span>
               </div>
-              <pre class="overflow-x-auto p-4 font-mono text-xs leading-relaxed sm:p-5 sm:text-[13px]"><span class="tok-com">// Test Script (receives status, timing, body &amp; headers):</span>
-<span class="tok-kw">async function</span> <span class="tok-fn">testScript</span>(responseStatus, responseTime, responseBody, responseHeaders) &#123;
-  <span class="tok-fn">test</span>(<span class="tok-str">"Response status is 200 OK"</span>, () =&gt; responseStatus === <span class="tok-num">200</span>);
-  <span class="tok-fn">test</span>(<span class="tok-str">"Latency under 1.5s"</span>, () =&gt; responseTime &lt; <span class="tok-num">1500</span>);
-  <span class="tok-kw">let</span> passed = responseStatus === <span class="tok-num">200</span>;
-  <span class="tok-kw">return</span> passed;
-&#125;</pre>
+              <pre class="overflow-x-auto p-4 font-mono text-xs leading-relaxed sm:p-5 sm:text-[13px]"><span class="tok-com"># Python test script (column 0):</span>
+data = st.response.<span class="tok-fn">json</span>()
+st.<span class="tok-fn">test</span>(<span class="tok-str">"Order approved"</span>, <span class="tok-kw">lambda</span>: data.get(<span class="tok-str">"status"</span>) == <span class="tok-str">"approved"</span>)
+st.env.<span class="tok-fn">set</span>(<span class="tok-str">"lastOrderId"</span>, data.get(<span class="tok-str">"id"</span>))</pre>
             </div>
           </div>
         </section>
 
-        <!-- Section 3: Custom Manual Encryption Scripting -->
+        <!-- Section 3: Selective Field Locks & Pre-Dispatch Ciphers -->
         <section id="encryption" class="scroll-mt-28 border-t border-zinc-950/[0.06] pt-10 sm:pt-14" aria-labelledby="doc-sec-3">
           <div class="flex items-center gap-3">
             <span class="icon-tile-brand shrink-0 font-mono text-xs font-bold">03</span>
             <h2 id="doc-sec-3" class="text-xl font-semibold tracking-tight text-zinc-950 sm:text-2xl">
-              Custom Manual Encryption Scripting
+              Selective Field Locks &amp; Pre-Dispatch Encryption
             </h2>
           </div>
 
           <p class="mt-4 text-sm leading-relaxed text-zinc-600 sm:text-base">
-            When working with APIs that require bespoke payload encryption, hashing, or signatures,
-            OnSteroid provides an enclosed <strong class="font-semibold text-zinc-900">encryptScript</strong>
-            function runner:
+            Lock sensitive JSON keys, XML tags, Form-Data rows, URL-Encoded keys, or HTTP headers inline in Monaco, then apply 1-click Auto-encrypt or mutate locked paths in your top-level <code class="font-mono text-xs text-brand-700">st.*</code> Encryption script before dispatch:
           </p>
 
           <ol class="mt-4 list-decimal space-y-2.5 pl-5 text-sm leading-relaxed text-zinc-700 sm:text-base">
-            <li>Navigate to the <strong class="font-semibold text-zinc-900">Encryption</strong> tab inside the Monaco request editor.</li>
-            <li>
-              Write your custom JavaScript logic inside the enclosed
-              <code class="wrap-break-word rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-xs font-semibold text-brand-700">encryptScript(headers, body, params, encryptedHeaders, encryptedBodyPaths)</code>
-              function.
-            </li>
-            <li>
-              Mutate the <code class="rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-xs font-semibold text-brand-700">headers</code>
-              and <code class="rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-xs font-semibold text-brand-700">body</code>
-              arguments directly.
-            </li>
-            <li>
-              When you click <strong class="font-semibold text-zinc-900">Send</strong>, your encryption script runs first in the isolated sandbox before the HTTP request is dispatched.
-            </li>
+            <li>Click the gutter <strong class="font-semibold text-zinc-900">Lock (🔒)</strong> icon next to any JSON/XML field or header/form row.</li>
+            <li>Open the <strong class="font-semibold text-zinc-900">Encryption</strong> tab inside the Monaco request editor.</li>
+            <li>Read <code class="rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-xs font-semibold text-brand-700">st.request.encryptedBodyPaths</code> and <code class="rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-xs font-semibold text-brand-700">st.request.encryptedHeaders</code> directly at top level.</li>
+            <li>Inspect outbound ciphertext safely inside the Response Viewer <strong>Encryption Console</strong>.</li>
           </ol>
 
           <div class="mt-6 overflow-hidden rounded-2xl bg-zinc-950 text-zinc-200 ring-1 ring-white/10">
             <div class="flex flex-wrap items-center justify-between gap-1.5 border-b border-white/[0.08] bg-zinc-900/80 px-3.5 py-2.5 text-xs sm:px-4">
-              <span class="font-medium text-white">Enclosed Encryption Function in Monaco Editor</span>
-              <span class="font-mono text-[11px] text-emerald-400">Pre-Dispatch Transformation</span>
+              <span class="font-medium text-white">Pre-Dispatch Encryption in Monaco (<code class="text-sky-300">st.request</code>)</span>
+              <span class="font-mono text-[11px] text-emerald-400">Runs Before Wire Flight</span>
             </div>
-            <pre class="overflow-x-auto p-4 font-mono text-xs leading-relaxed sm:p-5 sm:text-[13px]"><span class="tok-kw">async function</span> <span class="tok-fn">encryptScript</span>(headers, body, params, encryptedHeaders, encryptedBodyPaths) &#123;
-  <span class="tok-com">// Compute custom hash / signature or encrypt sensitive fields:</span>
-  headers[<span class="tok-str">"X-Signature"</span>] = <span class="tok-str">"sig_"</span> + <span class="tok-fn">btoa</span>(JSON.<span class="tok-fn">stringify</span>(body));
-  <span class="tok-kw">if</span> (body &amp;&amp; body.sensitiveField) &#123;
-    body.sensitiveField = <span class="tok-fn">btoa</span>(body.sensitiveField);
-  &#125;
+            <pre class="overflow-x-auto p-4 font-mono text-xs leading-relaxed sm:p-5 sm:text-[13px]"><span class="tok-com">// Compute custom HMAC signature &amp; encrypt locked JSON fields:</span>
+st.request.headers[<span class="tok-str">"X-Signature"</span>] = <span class="tok-str">"sig_"</span> + <span class="tok-fn">btoa</span>(JSON.<span class="tok-fn">stringify</span>(st.request.body));
+<span class="tok-kw">for</span> (<span class="tok-kw">const</span> path <span class="tok-kw">of</span> st.request.encryptedBodyPaths) &#123;
+  st.request.body[path] = <span class="tok-str">"enc_"</span> + <span class="tok-fn">btoa</span>(String(st.request.body[path]));
 &#125;</pre>
           </div>
         </section>
@@ -251,13 +237,12 @@
           <div class="flex items-center gap-3">
             <span class="icon-tile shrink-0 font-mono text-xs font-bold text-purple-700">04</span>
             <h2 id="doc-sec-4" class="text-xl font-semibold tracking-tight text-zinc-950 sm:text-2xl">
-              Collection Import &amp; Drag-and-Drop
+              9+ Collection Formats &amp; Drag-and-Drop
             </h2>
           </div>
 
           <p class="mt-4 text-sm leading-relaxed text-zinc-600 sm:text-base">
-            OnSteroid supports three zero-friction import pathways to bring your existing API suites
-            into your local workspace:
+            OnSteroid imports 9+ API formats in-memory while keeping request tabs closed by default so large workspaces load cleanly (with horizontal scrolling for 100+ deeply nested folders):
           </p>
 
           <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
@@ -265,10 +250,9 @@
               <span class="icon-tile">
                 <app-icon name="upload" class="size-4 text-purple-600" />
               </span>
-              <h3 class="mt-4 text-base font-semibold text-zinc-950">Drag &amp; Drop .JSON</h3>
+              <h3 class="mt-4 text-base font-semibold text-zinc-950">Postman, Insomnia &amp; Bruno</h3>
               <p class="mt-1.5 text-xs leading-relaxed text-zinc-600">
-                Drag and drop any OnSteroid capsule export JSON file directly onto the application
-                window to parse capsules, requests, tests, and variables.
+                Drop Postman v2.0/v2.1 collections &amp; environments, Insomnia v4/v5, Thunder Client, Hoppscotch, Bruno, or OnSteroid capsule JSON files directly onto the window.
               </p>
             </article>
 
@@ -276,10 +260,9 @@
               <span class="icon-tile">
                 <app-icon name="link" class="size-4 text-emerald-600" />
               </span>
-              <h3 class="mt-4 text-base font-semibold text-zinc-950">Swagger / OpenAPI URL</h3>
+              <h3 class="mt-4 text-base font-semibold text-zinc-950">OpenAPI, Scalar, Redoc &amp; WSDL</h3>
               <p class="mt-1.5 text-xs leading-relaxed text-zinc-600">
-                Open the <strong>Import</strong> tab, paste any public or internal Swagger UI /
-                OpenAPI specification URL, and OnSteroid auto-generates paths, verbs, and sample payloads.
+                Paste any Swagger/OpenAPI JSON/YAML, Redoc, Scalar, Stoplight, RapiDoc, WSDL/SOAP (Wizdler), WADL, RAML, or HAR archive URL/file.
               </p>
             </article>
 
@@ -287,12 +270,42 @@
               <span class="icon-tile">
                 <app-icon name="layers" class="size-4 text-brand-600" />
               </span>
-              <h3 class="mt-4 text-base font-semibold text-zinc-950">Shared Capsule Links</h3>
+              <h3 class="mt-4 text-base font-semibold text-zinc-950">Shared Capsules &amp; Loop Guard</h3>
               <p class="mt-1.5 text-xs leading-relaxed text-zinc-600">
-                Paste a shared capsule URL or token from a teammate to synchronize endpoint groups
-                and environment templates directly into your workspace.
+                Sync shared capsule links cleanly, inspect deeply nested folders via horizontal scrollbar, and rely on built-in mutual Trigger loop detection (<code class="font-mono text-zinc-800">A→B→A</code>).
               </p>
             </article>
+          </div>
+        </section>
+
+        <!-- Section 5: Plans, Personal Pro & Enterprise Domain OTP -->
+        <section id="licensing" class="scroll-mt-28 border-t border-zinc-950/[0.06] pt-10 sm:pt-14" aria-labelledby="doc-sec-5">
+          <div class="flex items-center gap-3">
+            <span class="icon-tile shrink-0 font-mono text-xs font-bold text-amber-700">05</span>
+            <h2 id="doc-sec-5" class="text-xl font-semibold tracking-tight text-zinc-950 sm:text-2xl">
+              Licensing: Free, Pro (Personal) &amp; Enterprise Domain OTP
+            </h2>
+          </div>
+
+          <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div class="card p-5">
+              <h3 class="text-sm font-bold text-zinc-950">Free (Sign Up / Sign In)</h3>
+              <p class="mt-1.5 text-xs leading-relaxed text-zinc-600">
+                Sign up or work locally with zero login. Upgrade to Pro anytime from the Account Menu — you will be routed straight to <a routerLink="/pricing" class="text-brand-700 underline">OnSteroid Pricing</a>.
+              </p>
+            </div>
+            <div class="card p-5">
+              <h3 class="text-sm font-bold text-zinc-950">Pro ($9/mo Personal Default)</h3>
+              <p class="mt-1.5 text-xs leading-relaxed text-zinc-600">
+                One unified Pro tier scoped strictly as Personal Individual (<code class="font-mono text-zinc-800">1 seat</code>, Enterprise anti-bypass enforced). Sign up with an optional <code class="font-mono text-zinc-800">ONST-PRO-...</code> key or redeem anytime.
+              </p>
+            </div>
+            <div class="card p-5">
+              <h3 class="text-sm font-bold text-zinc-950">Enterprise (Sign-In Only + OTP)</h3>
+              <p class="mt-1.5 text-xs leading-relaxed text-zinc-600">
+                No public Sign Up. First-time <code class="font-mono text-zinc-800">&#64;yourcompany.com</code> sign-ins automatically verify via 6-digit OTP and complete password registration under the organization domain license.
+              </p>
+            </div>
           </div>
         </section>
       </div>

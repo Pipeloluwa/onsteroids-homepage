@@ -58,10 +58,8 @@ import { DownloadService } from '../../services/download.service';
                   <div class="mt-3 space-y-3 text-sm leading-relaxed text-zinc-600 sm:text-[15px]">
                     <p>
                       <strong class="font-semibold text-zinc-900">Local-first mode:</strong> By default and without logging in,
-                      all workspaces, collections, environment variables, authentication credentials, and custom JavaScript encryption
-                      scripts (<code class="font-mono text-xs text-zinc-800">encryptScript</code>,
-                      <code class="font-mono text-xs text-zinc-800">preScript</code>,
-                      <code class="font-mono text-xs text-zinc-800">postScript</code>) are stored directly on your machine
+                      all workspaces, collections, environment variables, authentication credentials, and top-level
+                      <code class="font-mono text-xs text-zinc-800">st.*</code> JavaScript &amp; Python scripts are stored directly on your machine
                       (native file storage in the Desktop App or browser <code class="font-mono text-xs text-zinc-800">localStorage</code> / IndexedDB in the Web Client).
                       In this mode, zero workspace data leaves your device.
                     </p>
@@ -124,11 +122,12 @@ import { DownloadService } from '../../services/download.service';
                   <app-icon name="code" class="size-5" />
                 </div>
                 <div>
-                  <h2 class="text-lg font-semibold text-zinc-950">4. Open-Source Verification (GPL-3.0)</h2>
+                  <h2 class="text-lg font-semibold text-zinc-950">4. Open-Core Architecture (MIT Community + Pro &amp; Enterprise)</h2>
                   <p class="mt-2 text-sm leading-relaxed text-zinc-600 sm:text-[15px]">
-                    OnSteroid is released under the GNU General Public License v3.0. Security teams
-                    and developers can inspect our complete source code, sandbox execution pipeline,
-                    and Electron main-process bridge on GitHub at any time.
+                    OnSteroid Core is released under the permissive MIT license, allowing security teams
+                    and developers to audit the core HTTP/SOAP workspace, sandbox script execution pipeline,
+                    and Electron bridge on GitHub at any time. Commercial Pro (Personal Individual) keys
+                    and Enterprise domain-OTP licenses validate only minimal entitlement status via authenticated API calls.
                   </p>
                   <div class="mt-4 flex flex-wrap items-center gap-3">
                     <a

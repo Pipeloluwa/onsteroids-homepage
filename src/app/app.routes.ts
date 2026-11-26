@@ -5,17 +5,34 @@ export const routes: Routes = [
   {
     path: '',
     loadComponent: () => import('./pages/home/home').then((m) => m.HomeComponent),
-    title: 'OnSteroid — The API Client On Steroids | Fast, Private, Free',
+    title: 'OnSteroid — Open-Core API Client | Fast, Private, Pro & Enterprise',
     data: {
       seo: {
-        title: 'OnSteroid — The API Client On Steroids | Fast, Private, Free',
+        title: 'OnSteroid — Open-Core API Client | Fast, Private, Pro & Enterprise',
         description:
-          'Open-source, high-performance API client featuring custom manual encryption scripting, sandboxed JavaScript functions, VS Code Monaco editor, drag-and-drop JSON capsule and Swagger import, and zero cloud paywalls.',
+          'High-performance open-core API client featuring top-level st.* JavaScript & Python scripting, selective field cipher locks, 9+ collection imports (Postman, OpenAPI, Insomnia v5, Scalar, Redoc), Trigger chaining, and Enterprise BRD Studio.',
         keywords:
-          'OnSteroid, API client, REST client, custom encryption script, Monaco editor, open source API testing, desktop API client, Swagger OpenAPI client',
+          'OnSteroid, API client, REST client, st script JS Python, Monaco editor, open-core API testing, desktop API client, Swagger OpenAPI Postman Insomnia client',
         path: '/',
         breadcrumbLabel: 'Home',
         pageType: 'home'
+      } satisfies RouteSeoData
+    }
+  },
+  {
+    path: 'pricing',
+    loadComponent: () => import('./pages/pricing/pricing').then((m) => m.PricingComponent),
+    title: 'Pricing & Plans — Free, Pro ($9/mo) & Enterprise | OnSteroid',
+    data: {
+      seo: {
+        title: 'Pricing & Plans — Free, Pro ($9/mo) & Enterprise | OnSteroid',
+        description:
+          'Compare OnSteroid Free Community Core (MIT), Pro Personal Workstation ($9/mo or $84/yr), and Enterprise Domain-OTP plans with BRD compliance studio and TestRail XML export.',
+        keywords:
+          'OnSteroid pricing, API client plans, Pro personal license key, Enterprise domain OTP license, TestRail BRD API studio',
+        path: '/pricing',
+        breadcrumbLabel: 'Pricing',
+        pageType: 'pricing'
       } satisfies RouteSeoData
     }
   },
@@ -74,14 +91,14 @@ export const routes: Routes = [
   {
     path: 'docs',
     loadComponent: () => import('./pages/docs/docs').then((m) => m.DocsComponent),
-    title: 'Documentation, Scripting Reference & Quickstart | OnSteroid',
+    title: 'Documentation, st.* Scripting Reference & Quickstart | OnSteroid',
     data: {
       seo: {
-        title: 'Documentation, Scripting Reference & Quickstart | OnSteroid',
+        title: 'Documentation, st.* Scripting Reference & Quickstart | OnSteroid',
         description:
-          'Official OnSteroid developer documentation: quickstart guide, preScript/postScript/testScript sandbox signatures, custom encryptScript hooks, and JSON capsule and Swagger/OpenAPI imports.',
+          'Official OnSteroid developer documentation: quickstart guide, top-level st.* JS & Python scripting reference, field encryption locks, 9+ collection imports, and licensing.',
         keywords:
-          'OnSteroid documentation, API scripting guide, encryptScript reference, preScript postScript testScript, import Swagger OpenAPI collection guide',
+          'OnSteroid documentation, st script reference, JavaScript Python API tests, st.linkResponseToRequest, import Swagger Postman Insomnia OpenAPI guide',
         path: '/docs',
         breadcrumbLabel: 'Documentation',
         pageType: 'docs'
@@ -91,14 +108,14 @@ export const routes: Routes = [
   {
     path: 'faq',
     loadComponent: () => import('./pages/faq/faq').then((m) => m.FaqComponent),
-    title: 'FAQ — Architecture, Privacy, Licensing & Scripting | OnSteroid',
+    title: 'FAQ — Architecture, Privacy, Open-Core Plans & Scripting | OnSteroid',
     data: {
       seo: {
-        title: 'FAQ — Architecture, Privacy, Licensing & Scripting | OnSteroid',
+        title: 'FAQ — Architecture, Privacy, Open-Core Plans & Scripting | OnSteroid',
         description:
-          'Answers to frequently asked questions about OnSteroid open-source GPL-3.0 licensing, local-only credential privacy, desktop vs web architecture, custom encryption scripts, and collection imports.',
+          'Answers to frequently asked questions about OnSteroid MIT Open-Core, Personal Pro ($9/mo), Enterprise domain-OTP onboarding, local-first storage, st.* scripting, and collection imports.',
         keywords:
-          'OnSteroid FAQ, private API client no telemetry, free API client FAQ, open source REST client questions',
+          'OnSteroid FAQ, private API client no telemetry, open-core MIT Pro Enterprise, personal license anti-bypass, enterprise domain OTP',
         path: '/faq',
         breadcrumbLabel: 'FAQ',
         pageType: 'faq'

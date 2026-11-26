@@ -59,6 +59,20 @@ export interface AppLinksConfig {
    * Open source GitHub repository URL
    */
   githubUrl: string;
+
+  /**
+   * Billing, checkout gateways & enterprise procurement settings
+   */
+  billing: {
+    monthlyPriceUsd: number;
+    annualPriceUsd: number;
+    paystackProMonthlyUrl: string;
+    paystackProAnnualUrl: string;
+    stripeProMonthlyUrl: string;
+    stripeProAnnualUrl: string;
+    supportEmail: string;
+    enterpriseSalesEmail: string;
+  };
 }
 
 export const APP_LINKS_CONFIG: AppLinksConfig = {
@@ -74,7 +88,7 @@ export const APP_LINKS_CONFIG: AppLinksConfig = {
   // Path to open the web version
   webAppLaunchPath: '/',
 
-  version: '3.0.0',
+  version: '2026.11.0',
 
   desktopFiles: {
     windowsInstaller: 'OnSteroid-Setup.exe',
@@ -84,7 +98,18 @@ export const APP_LINKS_CONFIG: AppLinksConfig = {
     linuxZip: 'OnSteroid-linux-x64.zip'
   },
 
-  githubUrl: 'https://github.com/Pipeloluwa/post-on-steroids'
+  githubUrl: 'https://github.com/Pipeloluwa/post-on-steroids',
+
+  billing: {
+    monthlyPriceUsd: 9,
+    annualPriceUsd: 84,
+    paystackProMonthlyUrl: '',
+    paystackProAnnualUrl: '',
+    stripeProMonthlyUrl: '',
+    stripeProAnnualUrl: '',
+    supportEmail: 'billing@onsteroid.com',
+    enterpriseSalesEmail: 'enterprise@onsteroid.com'
+  }
 };
 
 /**

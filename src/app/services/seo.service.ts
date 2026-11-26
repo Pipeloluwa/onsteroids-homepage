@@ -11,15 +11,15 @@ export interface RouteSeoData {
   readonly keywords: string;
   readonly path: string;
   readonly breadcrumbLabel: string;
-  readonly pageType?: 'home' | 'download' | 'features' | 'comparison' | 'docs' | 'faq';
+  readonly pageType?: 'home' | 'download' | 'features' | 'pricing' | 'comparison' | 'docs' | 'faq';
 }
 
 const DEFAULT_SEO: RouteSeoData = {
-  title: 'OnSteroid — The API Client On Steroids | Fast, Private & Free',
+  title: 'OnSteroid — Open-Core API Client | Free, Pro Personal & Enterprise',
   description:
-    'Open-source, high-performance API client with custom manual encryption scripting, sandboxed JavaScript functions, VS Code Monaco editor, and native desktop power without cloud paywalls.',
+    'Local-first, high-performance API client with top-level st.* JavaScript & Python scripting, selective field cipher locks, 9+ format imports, Trigger automation, and Enterprise BRD Studio.',
   keywords:
-    'API client, open source API testing, custom encryption script, Monaco editor API client, offline API client, desktop REST client, Swagger OpenAPI import, OnSteroid',
+    'API client, open-core API testing, OnSteroid, st script JS Python, Monaco editor API client, offline API client, Swagger OpenAPI Postman Insomnia import, BRD documentation studio',
   path: '/',
   breadcrumbLabel: 'Home',
   pageType: 'home'
@@ -140,19 +140,28 @@ export class SeoService {
       downloadUrl: `${siteRoot}/download`,
       image: logoUrl,
       description: seo.description,
-      license: 'https://www.gnu.org/licenses/gpl-3.0.html',
-      offers: {
-        '@type': 'Offer',
-        price: '0.00',
-        priceCurrency: 'USD'
-      },
+      license: 'https://opensource.org/licenses/MIT',
+      offers: [
+        {
+          '@type': 'Offer',
+          name: 'Community Core (MIT)',
+          price: '0.00',
+          priceCurrency: 'USD'
+        },
+        {
+          '@type': 'Offer',
+          name: 'Pro Workstation (Personal)',
+          price: '9.00',
+          priceCurrency: 'USD'
+        }
+      ],
       featureList: [
-        'Custom manual JavaScript encryption scripting before dispatch',
-        'Sandboxed pre-request, post-response, and test script functions',
-        'Embedded Microsoft VS Code Monaco Editor with real-time JSON linting',
-        'Drag-and-drop JSON capsule, share-link, and OpenAPI/Swagger import',
-        'Direct native HTTP/HTTPS desktop engine with zero CORS restrictions',
-        'Local-first privacy with optional backend cloud sync and zero third-party telemetry'
+        'Top-level st.* JavaScript & Python dual-runtime scripting engine',
+        'Selective JSON, XML, Form-Data, and Header cipher locks before dispatch',
+        '9+ collection imports: Postman, OpenAPI/Swagger, Insomnia v4/v5, Redoc, Scalar, Stoplight, Bruno, Hoppscotch, HAR & WSDL',
+        'Triggers & scheduled automation with mutual loop detection',
+        'Enterprise BRD Studio with custom headings, Data Dictionary & TestRail XML export',
+        'Local-first privacy with optional cloud sync and OTP-verified organization domain licensing'
       ]
     };
 
@@ -204,10 +213,10 @@ export class SeoService {
         mainEntity: [
           {
             '@type': 'Question',
-            name: 'Is OnSteroid really 100% free and open source?',
+            name: 'Is OnSteroid free and open source?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Yes. OnSteroid is completely free and open-source under the GPL-3.0 license with zero cloud paywalls, mandatory logins, or telemetry.'
+              text: 'Yes! OnSteroid follows an open-core model: the Community Core is MIT-licensed and free forever with full local REST/GraphQL/SOAP testing and st.* scripting. Commercial Pro ($9/mo or $84/yr Personal) and Enterprise Domain-OTP plans add multi-environments, sandbox terminal npm tooling, scheduled triggers, BRD exports, and organizational governance.'
             }
           },
           {
@@ -220,18 +229,18 @@ export class SeoService {
           },
           {
             '@type': 'Question',
-            name: 'How does the custom encryption script feature work?',
+            name: 'How does top-level st.* JavaScript & Python scripting work?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'OnSteroid provides a dedicated encryptScript function in the Monaco editor where you can write custom JavaScript hashing, HMAC signatures, or payload encryption that mutates headers, query params, or request bodies prior to dispatch.'
+              text: 'Write column-0 JavaScript or Python scripts without wrapper functions using st.request, st.response, st.test(), st.env, st.linkResponseToRequest(), and st.linkRequestToRequest() inside an isolated execution sandbox.'
             }
           },
           {
             '@type': 'Question',
-            name: 'Can I import JSON capsules, shared links, and Swagger/OpenAPI specs?',
+            name: 'Can I import collections from Postman, OpenAPI, Insomnia, Scalar, Redoc, or WSDL?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Yes. You can drag and drop OnSteroid JSON capsule exports directly into the app window, paste shared capsule links, or import any Swagger/OpenAPI URL to generate ready-to-test capsules.'
+              text: 'Yes. OnSteroid supports drag-and-drop JSON capsules plus 9+ specifications including Postman v2.0/v2.1, OpenAPI/Swagger JSON & YAML, Insomnia v4/v5, Redoc, Scalar, Stoplight, Thunder Client, Hoppscotch, Bruno, HAR, and WSDL/SOAP.'
             }
           }
         ]

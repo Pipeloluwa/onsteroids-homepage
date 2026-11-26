@@ -29,7 +29,7 @@
               <span class="absolute inline-flex size-full animate-ping rounded-full bg-brand-500 opacity-75"></span>
               <span class="relative inline-flex size-2 rounded-full bg-brand-600"></span>
             </span>
-            <span>OPEN-SOURCE API PLATFORM • v{{ downloadService.version() }}</span>
+            <span>OPEN-CORE API PLATFORM • v{{ downloadService.version() }}</span>
           </div>
 
           <!-- Balanced Hero Headline -->
@@ -43,10 +43,8 @@
 
           <!-- Clear, Scannable Lead -->
           <p class="animate-fade-up mt-4 max-w-xl text-[15px] leading-relaxed text-zinc-600 sm:text-base">
-            The local-native API workspace engineered for modern backend teams. Lock individual JSON
-            &amp; XML fields for pre-flight encryption, send SOAP 1.1/1.2 web services, chain requests with
-            <strong class="font-semibold text-zinc-900">Auto-Auth &amp; Trigger</strong>, and
-            dispatch direct OS-level calls with zero CORS blocks or cloud paywalls.
+            The local-native API workspace engineered for modern teams. Lock individual JSON &amp; XML
+            fields for pre-flight encryption, run zero-boilerplate <code class="rounded bg-zinc-100 px-1 py-0.5 font-mono text-xs text-brand-700">st.*</code> JavaScript &amp; Python scripts, send SOAP 1.1/1.2 services, and generate Enterprise BRDs &amp; TestRail suites.
           </p>
 
           <!-- Direct Download & Platform Switcher Card -->
@@ -58,7 +56,7 @@
                 <app-icon name="badge-check" class="size-4 shrink-0 text-emerald-600" />
                 <span>Standalone Desktop App (Recommended)</span>
               </span>
-              <span class="font-mono text-xs text-emerald-700">Zero CORS • 100% Free</span>
+              <span class="font-mono text-xs text-emerald-700">Zero CORS • Free Core • Pro $9/mo</span>
             </div>
 
             <!-- Primary Detected OS Download Button + Live Web App Link -->
@@ -203,7 +201,7 @@
                     <span>2. Selective JSON &amp; XML Field Encryption</span>
                   </span>
                   <span class="rounded bg-blue-500/20 px-2 py-0.5 font-mono text-xs font-semibold text-blue-400">
-                    encryptScript()
+                    st.* (JS / Python)
                   </span>
                 </div>
                 <div class="mt-2.5 grid grid-cols-1 gap-2.5 font-mono text-xs sm:grid-cols-2">
@@ -491,9 +489,9 @@
           <p class="mt-3 text-[15px] leading-relaxed text-zinc-600">
             Stop manually Base64-encoding or hashing fields in external CLI scripts before testing
             an endpoint. Click the <strong class="font-semibold text-zinc-900">Lock icon (`🔒`)</strong>
-            in the Monaco gutter or next to any Form-Data, URL-Encoded, or Header row, and OnSteroid automatically passes
-            those paths into your <code class="rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-[13px] text-brand-700">encryptScript()</code>
-            hook or 1-click Auto-encrypt before wire dispatch.
+            in the Monaco gutter or next to any Form-Data, URL-Encoded, or Header row, and OnSteroid automatically exposes
+            those paths to top-level <code class="rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-[13px] text-brand-700">st.*</code>
+            JavaScript &amp; Python scripts or 1-click Auto-encrypt before wire dispatch.
           </p>
           <ul class="mt-4 space-y-2.5 text-sm text-zinc-700">
             <li class="flex items-start gap-2.5">
@@ -847,22 +845,22 @@
             <app-icon name="folder" class="size-4.5 text-blue-600" />
           </span>
           <h3 class="mt-4 text-[17px] font-semibold text-zinc-950">
-            Folders &amp; Capsule Transfers
+            100+ Nested Folders &amp; Transfers
           </h3>
           <p class="mt-2 text-[14.5px] leading-relaxed text-zinc-600">
-            Multi-select requests with <code class="font-mono text-xs text-zinc-800">Shift+Click</code> or <code class="font-mono text-xs text-zinc-800">Ctrl+Click</code> and drag into folders. Copy or move entire folders to another capsule with automatic mapping.
+            Horizontal tree scrolling supports 100+ deeply nested folders cleanly. Import 9+ specs (Postman, OpenAPI, Insomnia v5, Scalar, Redoc, Bruno) with workspace tabs kept closed by default.
           </p>
         </article>
 
         <article class="card card-hover p-6">
           <span class="icon-tile">
-            <app-icon name="braces" class="size-4.5 text-pink-600" />
+            <app-icon name="terminal" class="size-4.5 text-pink-600" />
           </span>
           <h3 class="mt-4 text-[17px] font-semibold text-zinc-950">
-            GraphQL &amp; URL-Encoded
+            Sandbox Terminal &amp; Multi-Env
           </h3>
           <p class="mt-2 text-[14.5px] leading-relaxed text-zinc-600">
-            Dual-pane GraphQL editor (Query &amp; Variables JSON) with variables encryption, full <code class="font-mono text-xs text-zinc-800">x-www-form-urlencoded</code> forms, raw text mode, and bidirectional cURL support.
+            Built-in sandbox terminal with live <code class="font-mono text-xs text-zinc-800">npm install</code>, Local Mock Server, Cookie Jar, 8-language codegen, and scheduled trigger chaining with mutual loop protection.
           </p>
         </article>
 
@@ -871,23 +869,117 @@
             <app-icon name="lock" class="size-4.5 text-brand-600" />
           </span>
           <h3 class="mt-4 text-[17px] font-semibold text-zinc-950">
-            Per-Row Encryption Locks
+            Top-Level st.* JS &amp; Python
           </h3>
           <p class="mt-2 text-[14.5px] leading-relaxed text-zinc-600">
-            Lock icons (🔒) on individual Form-Data and URL-Encoded rows, leaf tags in XML/JSON, and headers. Encrypt sensitive fields with 1-click Auto-encrypt or custom scripting.
+            Write column-0 JavaScript or Python without boilerplate functions using <code class="font-mono text-xs text-zinc-800">st.test()</code>, <code class="font-mono text-xs text-zinc-800">st.env</code>, and <code class="font-mono text-xs text-zinc-800">st.linkResponseToRequest()</code> alongside per-row cipher locks.
           </p>
         </article>
 
         <article class="card card-hover p-6">
           <span class="icon-tile">
-            <app-icon name="code" class="size-4.5 text-amber-600" />
+            <app-icon name="book" class="size-4.5 text-amber-600" />
           </span>
           <h3 class="mt-4 text-[17px] font-semibold text-zinc-950">
-            SOAP Web Services &amp; Wrap
+            Enterprise BRD &amp; TestRail Suite
           </h3>
           <p class="mt-2 text-[14.5px] leading-relaxed text-zinc-600">
-            SOAP Envelope templates with automatic <code class="font-mono text-[13px] text-zinc-800">SOAPAction</code> headers and 4 dedicated text wrap modes preserving non-destructive <code class="font-mono text-xs text-zinc-800">Ctrl+Z / Ctrl+Y</code> history.
+            Generate compliance BRDs with unlimited custom headings, Consolidated Data Dictionary, printable PDF/HTML, one-click TestRail XML exports, Secret Vault, mTLS, and RBAC locks.
           </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 3.5 PLANS & LICENSING PREVIEW SECTION                                 -->
+  <!-- ===================================================================== -->
+  <section id="pricing" class="section-y border-t border-zinc-200/80 bg-zinc-50/70" aria-labelledby="home-pricing-heading">
+    <div class="container-page">
+      <div class="mx-auto max-w-2xl text-center">
+        <span class="eyebrow">
+          <app-icon name="key" class="size-3.5" />
+          <span>Open-Core Payment Plans</span>
+        </span>
+        <h2 id="home-pricing-heading" class="section-title mt-3">
+          Simple Plans for <span class="text-gradient-brand">Individuals &amp; Enterprises</span>
+        </h2>
+        <p class="section-lead mt-2.5">
+          Sign up free forever, upgrade to one unified Pro (Personal) plan when you want automation &amp; environments, or onboard teams securely via Enterprise Domain OTP.
+        </p>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-3">
+        <!-- Free -->
+        <article class="card flex flex-col justify-between p-6">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="rounded-full bg-zinc-100 px-3 py-1 text-xs font-bold text-zinc-700 uppercase">Free</span>
+              <span class="font-mono text-xs text-emerald-700">MIT Open-Core</span>
+            </div>
+            <h3 class="mt-3 text-xl font-bold text-zinc-950">Community Core</h3>
+            <div class="mt-2 flex items-baseline gap-1">
+              <span class="text-3xl font-bold text-zinc-950">$0</span>
+              <span class="text-xs text-zinc-500">/ forever</span>
+            </div>
+            <p class="mt-2.5 text-sm text-zinc-600">
+              Sign up or use offline. REST, GraphQL, SOAP, top-level <code class="font-mono text-xs text-brand-700">st.*</code> JS/Python scripts, 9+ imports, and cipher locks.
+            </p>
+          </div>
+          <div class="mt-6 border-t border-zinc-100 pt-4">
+            <a routerLink="/download" class="btn btn-secondary btn-sm w-full justify-center">
+              <app-icon name="download" class="size-3.5" />
+              <span>Download Free</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Pro Personal -->
+        <article class="flex flex-col justify-between rounded-2xl border-2 border-brand-500 bg-zinc-950 p-6 text-white shadow-lg">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="rounded-full bg-brand-500/20 px-3 py-1 text-xs font-bold text-brand-300 uppercase">Pro • Personal</span>
+              <span class="font-mono text-xs text-sky-300">1 Seat Default</span>
+            </div>
+            <h3 class="mt-3 text-xl font-bold text-white">Pro Workstation</h3>
+            <div class="mt-2 flex items-baseline gap-1.5">
+              <span class="text-3xl font-bold text-white">$9</span>
+              <span class="text-xs text-zinc-400">/ month or $84/yr (save 22%)</span>
+            </div>
+            <p class="mt-2.5 text-sm text-zinc-300">
+              Single unified Pro tier (Personal by default). Unlocks Multi-Environments, Sandbox Terminal (<code class="font-mono text-xs text-sky-300">npm</code>), Triggers + Loop Guard &amp; Mock Server.
+            </p>
+          </div>
+          <div class="mt-6 border-t border-white/10 pt-4">
+            <a routerLink="/pricing" class="btn btn-primary btn-sm w-full justify-center">
+              <app-icon name="bolt" class="size-3.5" />
+              <span>Checkout via Paystack / Stripe</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Enterprise -->
+        <article class="card flex flex-col justify-between border-amber-300/70 p-6">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-800 uppercase">Enterprise</span>
+              <span class="font-mono text-xs text-amber-700">Sign-In Only</span>
+            </div>
+            <h3 class="mt-3 text-xl font-bold text-zinc-950">Organization &amp; BRD Suite</h3>
+            <div class="mt-2 flex items-baseline gap-1">
+              <span class="text-3xl font-bold text-zinc-950">Custom</span>
+              <span class="text-xs text-zinc-500">/ &#64;domain OTP or multi-seat</span>
+            </div>
+            <p class="mt-2.5 text-sm text-zinc-600">
+              First-time <code class="font-mono text-xs text-amber-700">&#64;company.com</code> sign-ins verify via OTP automatically. Adds BRD Studio, TestRail XML, Secret Vault, mTLS &amp; RBAC.
+            </p>
+          </div>
+          <div class="mt-6 border-t border-zinc-100 pt-4">
+            <a routerLink="/pricing" class="btn btn-secondary btn-sm w-full justify-center">
+              <span>Explore Enterprise Onboarding</span>
+              <app-icon name="arrow-right" class="size-3.5" />
+            </a>
+          </div>
         </article>
       </div>
     </div>
@@ -910,7 +1002,7 @@
       <div class="mx-auto max-w-2xl text-center">
         <span class="eyebrow-dark">
           <app-icon name="download" class="size-3.5 text-brand-400" />
-          <span>Get Started in Seconds • Free Forever</span>
+          <span>Get Started in Seconds • MIT Community Core</span>
         </span>
         <h2
           id="download-deck-heading"

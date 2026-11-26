@@ -22,16 +22,14 @@ import { LogoComponent } from '../logo/logo';
           <div class="lg:col-span-5">
             <app-logo tone="dark" />
             <p class="mt-3 max-w-sm text-sm leading-relaxed text-zinc-400">
-              Privacy-first, local-native API workspace engineered with selective field &amp; header
-              encryption locks, Auto-Auth, Trigger request chaining, and an embedded VS Code Monaco
-              editor.
+              Privacy-first, local-native API workspace engineered with top-level <code class="font-mono text-xs text-zinc-300">st.*</code> JS &amp; Python scripting, selective cipher locks, Trigger automation, and Enterprise BRD Studio.
             </p>
             <div class="mt-4 flex flex-wrap items-center gap-2">
               <span
                 class="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-xs font-medium text-zinc-300"
               >
                 <span class="size-1.5 rounded-full bg-emerald-400"></span>
-                GPL-3.0 Open Source
+                MIT Open-Core • Enterprise Ready
               </span>
               <span
                 class="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-xs font-medium text-zinc-300"
@@ -63,6 +61,7 @@ import { LogoComponent } from '../logo/logo';
                   </a>
                 </li>
                 <li><a routerLink="/features" class="transition-colors hover:text-white">Features</a></li>
+                <li><a routerLink="/pricing" class="transition-colors hover:text-white">Pricing &amp; Plans</a></li>
                 <li>
                   <a routerLink="/desktop-vs-web" class="transition-colors hover:text-white">Desktop vs Web</a>
                 </li>

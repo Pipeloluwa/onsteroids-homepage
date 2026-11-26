@@ -144,10 +144,17 @@ export class FaqComponent {
   readonly faqs: readonly FaqItem[] = [
     {
       id: 'free-open-source',
-      category: 'Licensing & Freedom',
-      question: 'Is OnSteroid really 100% free and open source?',
+      category: 'Licensing & Plans',
+      question: 'Is OnSteroid free and open source, and how do Pro & Enterprise work?',
       answer:
-        'Yes! OnSteroid is completely free, open-source under the GPL-3.0 copyleft open-source license, and will never force cloud subscriptions, workspace paywalls, or mandatory account registrations. You own your data completely.'
+        'OnSteroid uses an Open-Core model. The Community Edition is MIT-licensed and free forever—you can test REST, GraphQL, and SOAP APIs offline or sign up/in for optional cloud sync with zero mandatory paywalls. Upgrading to Pro ($9/mo or $84/yr Personal) unlocks multi-environments, sandbox terminal with npm install, triggers, and mock server. Enterprise adds BRD compliance studio, TestRail XML export, mTLS, RBAC locks, and company @domain OTP licensing.'
+    },
+    {
+      id: 'pro-personal-enterprise',
+      category: 'Licensing & Plans',
+      question: 'Why is there one Pro plan and how does Enterprise Domain OTP work?',
+      answer:
+        'Pro is unified into a single Personal Workstation tier (individual/personal by default, 1 seat) that can be signed up for directly or activated anytime via OnSteroid Pricing. Enterprise has Sign In only (no public Sign Up): an admin binds a company domain (such as @yourcompany.com), and the first time any teammate signs in with their work email, OnSteroid automatically sends an OTP, verifies their domain, guides them through setting their password, and seats them under the organization license.'
     },
     {
       id: 'desktop-vs-web-why',
@@ -159,37 +166,37 @@ export class FaqComponent {
     {
       id: 'capsule-import',
       category: 'Migration & Import',
-      question: 'How can I import and share API capsules across my team?',
+      question: 'Which API formats and tools can I import into OnSteroid?',
       answer:
-        'You can import OnSteroid JSON capsule export files, paste a shared capsule URL or share token from a teammate, or import directly from any Swagger / OpenAPI URL. All requests, variables, headers, and attached scripts are mapped into your workspace.'
+        'OnSteroid supports 9+ import formats: Postman (v2.0/v2.1 collections & environments), OpenAPI/Swagger (2.0/3.x JSON & YAML via URL or file), Insomnia (v4/v5), Redoc, Scalar, Stoplight, RapiDoc, Thunder Client, Hoppscotch, Bruno, HAR network archives, WSDL/SOAP 1.1/1.2 (Wizdler), WADL, RAML, and cURL—while keeping workspace tabs closed by default on large imports.'
     },
     {
       id: 'drag-and-drop',
       category: 'Migration & Import',
       question: 'Is drag-and-drop file import supported?',
       answer:
-        'Yes! Drag-and-drop JSON file import is supported across both Desktop and Web editions. Simply drag an OnSteroid capsule export JSON file from your file manager into the application window to import it.'
+        'Yes! Drag-and-drop JSON/YAML collection import is supported across both Desktop and Web editions. Simply drag an OnSteroid capsule, Postman collection, or OpenAPI file into the window to parse folders, requests, headers, variables, and scripts.'
     },
     {
       id: 'privacy-telemetry',
       category: 'Privacy & Security',
       question: 'Does OnSteroid send my API keys or requests to external servers?',
       answer:
-        'By default, OnSteroid operates in local-first mode where your collections, secret keys, tokens, and payloads are stored locally in your device/browser storage. If you choose to log in, you can optionally persist and sync your collections to your authenticated backend database. Dispatched HTTP requests route directly to your target hosts on Desktop via the OS network stack, while the Web edition routes cross-origin requests through our dedicated custom backend proxy (OnSteroidsApi) to overcome browser CORS limitations. Backend activities are logged primarily for error troubleshooting, operational diagnostics, and service stability—never monetized, sold, or shared with third-party advertising networks.'
+        'By default, OnSteroid operates in local-first mode where your collections, secret keys, tokens, and payloads stay on your machine. If you choose to authenticate, cloud persistence syncs your capsules to your account database. Desktop calls go direct via your OS network stack, while cross-origin Web calls relay through our custom backend proxy without third-party ad trackers.'
     },
     {
       id: 'encryption-script',
       category: 'Scripting & Encryption',
-      question: 'How does the custom encryption script feature work?',
+      question: 'How does top-level st.* JavaScript & Python scripting and field encryption work?',
       answer:
-        'OnSteroid includes a dedicated Encryption Script section in the Monaco editor. Rather than imposing rigid, predefined encryption checkboxes that may not match your gateway, OnSteroid empowers developers to write custom JavaScript encryption, signature, or hashing logic inside encryptScript() that mutates headers or payload fields right before the request is dispatched over the wire.'
+        'Write zero-boilerplate top-level JavaScript or Python directly at column 0 using the st.* SDK—access st.request, st.response, st.env, st.test(), st.linkResponseToRequest(), and st.linkRequestToRequest(). You can also toggle per-field gutter locks in JSON/XML and per-row locks on Form-Data, URL-Encoded, and Headers for custom pre-flight signatures or 1-click Auto-encrypt.'
     },
     {
-      id: 'swagger-openapi',
-      category: 'Migration & Import',
-      question: 'Can I import Swagger or OpenAPI specs?',
+      id: 'enterprise-brd-suite',
+      category: 'Enterprise & Compliance',
+      question: 'What is included in Enterprise Documentation & BRD Studio?',
       answer:
-        'Yes! Paste any Swagger UI or OpenAPI 2.0 / 3.0 specification URL into the Import dialog. OnSteroid automatically fetches and parses all endpoints, query parameters, schemas, and example payloads into a clean, ready-to-test capsule.'
+        'Enterprise unlocks editable per-request BRD specifications, unlimited Custom Headings/Subheadings/Descriptions, Consolidated Data Dictionary auto-derivation, one-click TestRail XML test suite exports, printable PDF/HTML compliance exports, Secret Vault, mTLS client certificates, RBAC capsule locks, and High-Concurrency Load Testing.'
     }
   ];
 

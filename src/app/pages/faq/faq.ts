@@ -147,14 +147,14 @@ export class FaqComponent {
       category: 'Licensing & Plans',
       question: 'Is OnSteroid free and open source, and how do Pro & Enterprise work?',
       answer:
-        'OnSteroid uses an Open-Core model. The Community Edition is MIT-licensed and free forever—you can test REST, GraphQL, and SOAP APIs offline or sign up/in for optional cloud sync with zero mandatory paywalls. Upgrading to Pro ($9/mo or $84/yr Personal) unlocks multi-environments, sandbox terminal with npm install, triggers, and mock server. Enterprise adds BRD compliance studio, TestRail XML export, mTLS, RBAC locks, and company @domain OTP licensing.'
+        'OnSteroid uses an Open-Core model. The Community Edition is MIT-licensed and free forever—you can test REST, GraphQL, and SOAP APIs offline or sign in with your email (new accounts start Free by default). Upgrading to Pro ($9/mo or $84/yr Personal) adds multi-environments, sandbox terminal with npm install, triggers, and mock server. Enterprise adds BRD compliance studio, TestRail XML export, mTLS, and RBAC governance.'
     },
     {
       id: 'pro-personal-enterprise',
       category: 'Licensing & Plans',
-      question: 'Why is there one Pro plan and how does Enterprise Domain OTP work?',
+      question: 'How does one sign-in resolve Free, Pro, and Enterprise?',
       answer:
-        'Pro is unified into a single Personal Workstation tier (individual/personal by default, 1 seat) that can be signed up for directly or activated anytime via OnSteroid Pricing. Enterprise has Sign In only (no public Sign Up): an admin binds a company domain (such as @yourcompany.com), and the first time any teammate signs in with their work email, OnSteroid automatically sends an OTP, verifies their domain, guides them through setting their password, and seats them under the organization license.'
+        'You only need one email to sign in. New accounts start Free by default, and the server automatically determines your Free, Pro (Personal Workstation, 1 seat), or Enterprise organization entitlement. Free users can upgrade to Pro or request Enterprise plans anytime from the in-app links to OnSteroid Pricing.'
     },
     {
       id: 'desktop-vs-web-why',

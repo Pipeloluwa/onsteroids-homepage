@@ -44,7 +44,7 @@ interface ComparisonRow {
           </h1>
 
           <p class="section-lead animate-fade-up mx-auto mt-4 max-w-2xl">
-            Every developer gets full local-first REST, GraphQL, SOAP, and <code class="rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-xs text-brand-700">st.*</code> scripting free forever under the MIT Community Core. Unlock Pro for personal power workflows, or onboard your whole company via OTP-verified domain seats.
+            Every developer gets full local-first REST, GraphQL, SOAP, and <code class="rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-xs text-brand-700">st.*</code> scripting free forever under the MIT Community Core. Unlock Pro for personal power workflows, or equip your entire organization with Enterprise licensing.
           </p>
 
           <!-- Billing Cycle Toggle -->
@@ -91,13 +91,13 @@ interface ComparisonRow {
                     Free
                   </span>
                   <span class="rounded-md border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-700">
-                    MIT Open-Core
+                    Default Tier • MIT
                   </span>
                 </div>
 
                 <h3 class="mt-4 text-2xl font-bold tracking-tight text-zinc-950">Community Core</h3>
                 <p class="mt-1.5 text-sm text-zinc-600">
-                  Full local-native API client for individuals. Sign up or work offline with zero paywalls.
+                  Full local-native API client for individuals. Every new account starts Free automatically with zero paywalls.
                 </p>
 
                 <div class="mt-6 flex items-baseline gap-1.5">
@@ -105,7 +105,7 @@ interface ComparisonRow {
                   <span class="text-sm font-medium text-zinc-500">/ forever</span>
                 </div>
                 <p class="mt-1 text-xs text-zinc-500">
-                  Includes Sign Up &amp; Sign In (optional) • Upgrade to Pro anytime
+                  Single email sign-in or offline guest mode • Upgrade inside app anytime
                 </p>
 
                 <ul class="mt-6 space-y-2.5 text-sm text-zinc-700">
@@ -163,7 +163,7 @@ interface ComparisonRow {
 
                 <h3 class="mt-4 text-2xl font-bold tracking-tight text-white">Pro Workstation</h3>
                 <p class="mt-1.5 text-sm text-zinc-300">
-                  Unified Pro plan, <strong class="text-white">Personal by default</strong> (<code class="font-mono text-xs text-sky-300">individual/personal</code>). Includes Sign Up, Sign In &amp; instant <code class="font-mono text-xs text-sky-300">ONST-PRO-...</code> key activation.
+                  Unified Pro plan, <strong class="text-white">Personal by default</strong> (1 seat). Simply sign in with your email and upgrade here anytime to unlock Pro via instant <code class="font-mono text-xs text-sky-300">ONST-PRO-...</code> key activation.
                 </p>
 
                 <div class="mt-6 flex items-baseline gap-2">
@@ -227,7 +227,7 @@ interface ComparisonRow {
               </div>
             </article>
 
-            <!-- 3. ENTERPRISE (DOMAIN OTP - SIGN IN ONLY) -->
+            <!-- 3. ENTERPRISE -->
             <article class="card flex flex-col justify-between border-amber-300/70 bg-linear-to-b from-amber-50/40 via-white to-white p-6 sm:p-8">
               <div>
                 <div class="flex flex-wrap items-center justify-between gap-2">
@@ -235,13 +235,13 @@ interface ComparisonRow {
                     Enterprise
                   </span>
                   <span class="rounded-md border border-amber-300 bg-amber-50 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-amber-800">
-                    Sign-In Only • Domain OTP
+                    Organizations &amp; Teams
                   </span>
                 </div>
 
                 <h3 class="mt-4 text-2xl font-bold tracking-tight text-zinc-950">Organization &amp; BRD Suite</h3>
                 <p class="mt-1.5 text-sm text-zinc-600">
-                  Provisioned by company <code class="font-mono text-xs text-amber-700">&#64;domain</code> or volume key. <strong class="text-zinc-900">Sign In only</strong> — first-time teammates receive an OTP automatically to set a corporate password.
+                  Built for security-focused engineering organizations. Accounts are provisioned centrally for your team and resolved automatically on sign-in.
                 </p>
 
                 <div class="mt-6 flex items-baseline gap-1.5">
@@ -249,7 +249,7 @@ interface ComparisonRow {
                   <span class="text-sm font-medium text-zinc-500">/ per organization</span>
                 </div>
                 <p class="mt-1 text-xs text-zinc-500">
-                  Multi-seat volume licensing (25, 50, 250+ seats) • Strict Personal-key anti-bypass
+                  Multi-seat volume &amp; organization licensing • Strict tier isolation
                 </p>
 
                 <ul class="mt-6 space-y-2.5 text-sm text-zinc-700">
@@ -267,7 +267,7 @@ interface ComparisonRow {
                   </li>
                   <li class="flex items-start gap-2.5">
                     <app-icon name="check" class="mt-0.5 size-4 shrink-0 text-emerald-600" [strokeWidth]="2.5" />
-                    <span><strong>Company &#64;domain OTP Auto-Seat:</strong> Verify corporate email once via OTP &amp; unlock instantly</span>
+                    <span><strong>Seamless Organization Access:</strong> Automatic server-side entitlement detection for team members</span>
                   </li>
                   <li class="flex items-start gap-2.5">
                     <app-icon name="check" class="mt-0.5 size-4 shrink-0 text-emerald-600" [strokeWidth]="2.5" />
@@ -284,14 +284,14 @@ interface ComparisonRow {
                   class="btn w-full justify-center bg-amber-600 text-white hover:bg-amber-700"
                 >
                   <app-icon name="shield-check" class="size-4" />
-                  <span>Enterprise Sign In (Work Email)</span>
+                  <span>Open App &amp; Sign In</span>
                   <app-icon name="arrow-up-right" class="size-3.5" />
                 </a>
                 <a
                   [href]="enterpriseContactHref()"
                   class="btn btn-secondary w-full justify-center"
                 >
-                  <span>Provision Organization Domain</span>
+                  <span>Contact Sales for Enterprise</span>
                 </a>
               </div>
             </article>
@@ -300,7 +300,7 @@ interface ComparisonRow {
       </section>
 
       <!-- ================================================================= -->
-      <!-- CHECKOUT & LICENSE ARCHITECTURE EXPLAINER                         -->
+      <!-- SERVER-RESOLVED PLAN & TIER ISOLATION                             -->
       <!-- ================================================================= -->
       <section class="border-t border-zinc-200/80 bg-zinc-50/70 py-14 sm:py-16" aria-labelledby="licensing-security-heading">
         <div class="container-page">
@@ -312,26 +312,26 @@ interface ComparisonRow {
                   <span>Personal Pro vs Enterprise Isolation</span>
                 </span>
                 <h2 id="licensing-security-heading" class="mt-3 text-xl font-semibold text-zinc-950">
-                  Built-in Anti-Bypass License Enforcement
+                  One Sign-In, Strict Tier Isolation
                 </h2>
                 <p class="mt-2 text-sm leading-relaxed text-zinc-600">
-                  OnSteroid stores explicit <code class="font-mono text-xs text-brand-700">LicenseType</code>, <code class="font-mono text-xs text-brand-700">IndividualType</code>, and <code class="font-mono text-xs text-brand-700">AllowedEmail</code> domain rules directly on every license record.
+                  Every account starts with a single email sign-in. New users begin on <strong>Free (Community Core)</strong> by default, while active Pro or Enterprise entitlements are verified strictly on the server.
                 </p>
                 <p class="mt-2 text-sm leading-relaxed text-zinc-600">
-                  All Pro plans default to <strong>Personal Individual</strong> (<code class="font-mono text-xs text-sky-700">individual/personal</code>, 1 seat) and are strictly validated on both the SQL Server stored procedures and client runtime so personal keys can never bypass or escalate into Enterprise features.
+                  All Pro keys are Personal by default (1 workstation user) and are cryptographically isolated from Enterprise organization workspaces.
                 </p>
               </div>
 
               <div class="rounded-xl border border-zinc-200 bg-zinc-950 p-4 font-mono text-xs text-zinc-200">
                 <div class="mb-2 flex items-center justify-between border-b border-white/10 pb-2 text-[11px] text-zinc-400">
-                  <span>Enterprise First-Time Sign-In Flow</span>
-                  <span class="rounded bg-amber-500/20 px-2 py-0.5 text-amber-300">No Public Sign Up</span>
+                  <span>Simple Upgrade &amp; Provisioning</span>
+                  <span class="rounded bg-brand-500/20 px-2 py-0.5 text-brand-300">Instant Routing</span>
                 </div>
                 <ol class="space-y-1.5 text-[11.5px] leading-relaxed">
-                  <li><span class="text-amber-300">1.</span> Admin binds <code class="text-emerald-300">&#64;yourcompany.com</code> license</li>
-                  <li><span class="text-amber-300">2.</span> Employee enters work email under <strong>Enterprise → Sign In</strong></li>
-                  <li><span class="text-amber-300">3.</span> First-time email triggers 6-digit <strong>OTP verification</strong></li>
-                  <li><span class="text-amber-300">4.</span> Employee sets password &amp; receives auto-seated ENT access</li>
+                  <li><span class="text-emerald-300">1.</span> Enter your email once in OnSteroid (new users start Free)</li>
+                  <li><span class="text-sky-300">2.</span> Want Pro? Click <strong>Upgrade Pro</strong> in-app to check out here</li>
+                  <li><span class="text-sky-300">3.</span> Redeem your <code class="text-sky-300">ONST-PRO-...</code> key in License Manager</li>
+                  <li><span class="text-amber-300">4.</span> Want Enterprise? Contact Sales to provision your organization</li>
                 </ol>
               </div>
             </div>
@@ -470,15 +470,15 @@ export class PricingComponent {
     { feature: 'REST, GraphQL, WebSocket & SOAP 1.1/1.2', category: 'Core', free: 'Included', pro: 'Included', enterprise: 'Included' },
     { feature: 'Top-level st.* JavaScript & Python Scripts', category: 'Core', free: 'Included', pro: 'Included', enterprise: 'Included' },
     { feature: '9+ Format Imports (Postman, OpenAPI, Insomnia v5, Scalar, Redoc, Bruno)', category: 'Core', free: 'Included', pro: 'Included', enterprise: 'Included' },
-    { feature: 'Sign Up & Sign In Flow', category: 'Core', free: 'Sign Up & Sign In', pro: 'Sign Up & Sign In', enterprise: 'Sign In Only (OTP)' },
+    { feature: 'Authentication Flow', category: 'Core', free: 'Single Email Sign-In', pro: 'Single Email Sign-In', enterprise: 'Single Email Sign-In' },
     { feature: 'Multi-Environment Switcher & Variables', category: 'Automation', free: '—', pro: 'Included', enterprise: 'Included' },
     { feature: 'Integrated Sandbox Terminal (npm install)', category: 'Automation', free: '—', pro: 'Included', enterprise: 'Included' },
     { feature: 'Scheduled Triggers & Mutual Loop Guard', category: 'Automation', free: '—', pro: 'Included', enterprise: 'Included' },
     { feature: 'Local Mock Server & 8-Language Codegen', category: 'Automation', free: 'Basic Codegen', pro: 'Full Mock + Codegen', enterprise: 'Full Mock + Codegen' },
-    { feature: 'License Scope', category: 'Enterprise & Governance', free: 'Personal / Open-Core', pro: 'Personal Default (1 Seat)', enterprise: 'Organization Domain / Seats' },
-    { feature: 'BRD Studio, Custom Headings & TestRail XML', category: 'Enterprise & Governance', free: '—', pro: 'Blocked (Anti-Bypass)', enterprise: 'Included' },
-    { feature: 'Company @domain OTP Auto-Seat Onboarding', category: 'Enterprise & Governance', free: '—', pro: 'Blocked (Anti-Bypass)', enterprise: 'Included' },
-    { feature: 'Secret Vault, mTLS Certs, RBAC & Load Tester', category: 'Enterprise & Governance', free: '—', pro: 'Blocked (Anti-Bypass)', enterprise: 'Included' }
+    { feature: 'License Scope', category: 'Enterprise & Governance', free: 'Personal / Open-Core', pro: 'Personal Default (1 Seat)', enterprise: 'Organization / Multi-Seat' },
+    { feature: 'BRD Studio, Custom Headings & TestRail XML', category: 'Enterprise & Governance', free: '—', pro: 'Not Included', enterprise: 'Included' },
+    { feature: 'Organization-Wide Seat Provisioning', category: 'Enterprise & Governance', free: '—', pro: 'Not Included', enterprise: 'Included' },
+    { feature: 'Secret Vault, mTLS Certs, RBAC & Load Tester', category: 'Enterprise & Governance', free: '—', pro: 'Not Included', enterprise: 'Included' }
   ];
 
   readonly enterpriseContactHref = computed(() => {
